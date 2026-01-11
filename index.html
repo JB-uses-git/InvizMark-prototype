@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvizMark Prototype</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>InvizMark Prototype</h1>
+        <nav>
+            <button class="tab-btn active" onclick="openTab('image-gen')">Image Generation</button>
+            <button class="tab-btn" onclick="openTab('ai-review')">AI Review</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Image Generation Section -->
+        <section id="image-gen" class="tab-content active">
+            <h2>Generate Image</h2>
+            <div class="input-group">
+                <input type="text" id="prompt-input" placeholder="Enter your prompt here..." autocomplete="off">
+                <button id="generate-btn">Generate</button>
+            </div>
+
+            <div id="generation-result" class="hidden">
+                <h3>Result:</h3>
+                <div class="image-container">
+                    <img id="result-image" src="" alt="Generated Result">
+                </div>
+                <button id="download-btn">Download Image</button>
+            </div>
+        </section>
+
+        <!-- AI Review Section -->
+        <section id="ai-review" class="tab-content">
+            <h2>AI Detection Review</h2>
+            <div id="drop-zone" class="drop-zone">
+                <p>Drag & Drop an image here or click to upload</p>
+                <input type="file" id="file-input" accept="image/*" hidden>
+            </div>
+            
+            <div id="review-result" class="hidden">
+                <h3 id="detection-status"></h3>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
